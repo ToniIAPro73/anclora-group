@@ -25,7 +25,7 @@ test('advisor-ai and command-center fallbacks use the documented runtimes', () =
   const advisor = apps.find((item) => item.key === 'advisor-ai')
   const commandCenter = apps.find((item) => item.key === 'command-center')
 
-  assert.equal(advisor?.url, 'https://ancloraadvisorai-ten.vercel.app/')
+  assert.equal(advisor?.url, 'https://advisor-ai.anclora.com/')
   assert.equal(commandCenter?.url, 'https://command-center.dev.anclora.com/')
 })
 

@@ -33,7 +33,7 @@ Target: autónomos en pluriactividad con exposición al sector inmobiliario espa
 | PDF | pdf-lib | — |
 | Testing | Playwright (E2E + UI), tsx (unit/integration) | — |
 | Estilos | Tailwind CSS | — |
-| Deploy | Vercel (`ancloraadvisorai-ten.vercel.app`) | — |
+| Deploy | Vercel (`advisor-ai.anclora.com`) | — |
 
 **Nota**: Advisor AI usa **Supabase** (no Neon), a diferencia del stack estándar Premium. Proyecto Supabase ref: `lvpplnqbyvscpuljnzqf`.
 

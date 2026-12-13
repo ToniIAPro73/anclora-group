@@ -377,7 +377,7 @@ export function getGroupAppDefinitions(): GroupAppDefinition[] {
       kind: 'ai-platform',
       visibility: 'internal',
       roles: ['group-admin', 'advisory'],
-      url: getEnvUrl('NEXT_PUBLIC_ADVISOR_AI_URL', 'https://ancloraadvisorai-ten.vercel.app/'),
+      url: getEnvUrl('NEXT_PUBLIC_ADVISOR_AI_URL', 'https://advisor-ai.anclora.com/'),
     },
     {
       key: 'fiscal',
