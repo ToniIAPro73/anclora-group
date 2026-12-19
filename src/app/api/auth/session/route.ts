@@ -1,6 +1,8 @@
+import { cookies } from 'next/headers'
 import { NextRequest, NextResponse } from 'next/server'
 import { authenticateGroupUser, clearGroupSession, createGroupSession } from '@/lib/group-auth'
 import { withBasePath } from '@/lib/group-base-path'
+import { AUTH_METHOD_COOKIE, buildIdentityLogoutUrl } from '@/lib/anclora-identity/oidc'
 import {
   checkLoginRateLimit,
   clearLoginFailures,
@@ -36,9 +38,11 @@ export async function POST(request: NextRequest) {
     const form = await request.formData()
     if (String(form.get('_method') || '').toUpperCase() === 'DELETE') {
       await clearGroupSession()
-      // Relative Location: keeps the browser on the public origin (dev proxy
-      // or production domain) instead of leaking the internal listen host.
-      return new NextResponse(null, { status: 302, headers: { Location: withBasePath('/login') } })
+      const store = await cookies()
+      const hadIdentity = store.get(AUTH_METHOD_COOKIE)?.value === 'identity'
+      store.delete(AUTH_METHOD_COOKIE)
+      const location = hadIdentity ? buildIdentityLogoutUrl(request.url) : withBasePath('/login')
+      return new NextResponse(null, { status: 302, headers: { Location: location } })
     }
   }
 
@@ -89,7 +93,13 @@ export async function POST(request: NextRequest) {
   return NextResponse.json({ ok: true })
 }
 
-export async function DELETE() {
+export async function DELETE(request: NextRequest) {
   await clearGroupSession()
-  return NextResponse.json({ ok: true })
+  const store = await cookies()
+  const hadIdentity = store.get(AUTH_METHOD_COOKIE)?.value === 'identity'
+  store.delete(AUTH_METHOD_COOKIE)
+  return NextResponse.json({
+    ok: true,
+    identityLogoutUrl: hadIdentity ? buildIdentityLogoutUrl(request.url) : null,
+  })
 }
